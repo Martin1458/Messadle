@@ -31,7 +31,7 @@ const INFO = {
     <div class="color-key"><div class="swatch" style="background:#538d4e"></div>Right letter, right position</div>
     <div class="color-key"><div class="swatch" style="background:#b59f3b"></div>Right letter, wrong position</div>
     <div class="color-key"><div class="swatch" style="background:#3a3a3c"></div>Letter not in the phrase</div>
-    <p>You have unlimited guesses — keep going until you crack it!</p>
+    <p>You have unlimited guesses, keep going until you crack it!</p>
   `,
 };
 
