@@ -120,9 +120,22 @@ function startGame(phrase, hint) {
   }
 
   const slots = [...phrase].map(ch => ch === ' ' ? 'space' : 'letter');
+  const words = phrase.split(' ');
+  const wordRanges = [];
+  const slotWordIndices = [];
   const phraseLetters = [...phrase].filter(ch => ch !== ' ');
   const letterCount = phraseLetters.length;
   const spaceCount = slots.filter(s => s === 'space').length;
+
+  let slotCursor = 0;
+  words.forEach((word, wordIndex) => {
+    const start = slotCursor;
+    for (let i = 0; i < word.length; i++) {
+      slotWordIndices[slotCursor] = wordIndex;
+      slotCursor++;
+    }
+    wordRanges[wordIndex] = { start, end: slotCursor - 1 };
+  });
 
   const avail = Math.min(window.innerWidth - 24, 520);
   const spaceW = spaceCount * (12 + 5);
@@ -137,7 +150,46 @@ function startGame(phrase, hint) {
     solved: false,
     colors: [],
     keyColors: {},
+    solvedWords: new Set(),
   };
+
+  function getLockedLetterCount() {
+    let total = 0;
+    state.solvedWords.forEach(wordIndex => {
+      total += words[wordIndex].length;
+    });
+    return total;
+  }
+
+  function getEditableLetterCount() {
+    return letterCount - getLockedLetterCount();
+  }
+
+  function buildActiveLetters() {
+    const letters = new Array(letterCount).fill('');
+    let currentIndex = 0;
+
+    for (let i = 0; i < letterCount; i++) {
+      const wordIndex = slotWordIndices[i];
+      if (state.solvedWords.has(wordIndex)) {
+        letters[i] = phraseLetters[i];
+      } else {
+        letters[i] = state.current[currentIndex] || '';
+        currentIndex++;
+      }
+    }
+
+    return letters;
+  }
+
+  function markSolvedWords(colors) {
+    words.forEach((word, wordIndex) => {
+      if (state.solvedWords.has(wordIndex)) return;
+      const range = wordRanges[wordIndex];
+      const isSolved = colors.slice(range.start, range.end + 1).every(color => color === 'green');
+      if (isSolved) state.solvedWords.add(wordIndex);
+    });
+  }
 
   function getColors(guess) {
     const result = new Array(letterCount).fill('grey');
@@ -202,7 +254,7 @@ function startGame(phrase, hint) {
     grid.innerHTML = '';
     state.guesses.forEach((guess, i) => grid.appendChild(buildRow([...guess], state.colors[i])));
     if (!state.solved) {
-      const active = buildRow([...state.current], null);
+      const active = buildRow(buildActiveLetters(), null);
       active.id = 'active-row';
       grid.appendChild(active);
     }
@@ -241,7 +293,7 @@ function startGame(phrase, hint) {
       state.current = state.current.slice(0, -1);
       render();
     } else if (key === 'Enter') {
-      if (state.current.length < letterCount) {
+      if (state.current.length < getEditableLetterCount()) {
         const row = document.getElementById('active-row');
         if (row) {
           row.classList.remove('shake');
@@ -251,18 +303,19 @@ function startGame(phrase, hint) {
         return;
       }
       submitGuess();
-    } else if (/^[A-Z]$/.test(key) && state.current.length < letterCount) {
+    } else if (/^[A-Z]$/.test(key) && state.current.length < getEditableLetterCount()) {
       state.current += key;
       render();
     }
   }
 
   function submitGuess() {
-    const guess = state.current;
+    const guess = buildActiveLetters().join('');
     const colors = getColors(guess);
     state.guesses.push(guess);
     state.colors.push(colors);
     updateKeyColors(guess, colors);
+    markSolvedWords(colors);
     state.current = '';
 
     if (guess === phraseLetters.join('')) {
