@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messadle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Messadle<span class="tld">.site</span></h1>
+    <p class="subtitle">Message Wordle</p>
+  </div>
+  <button id="info-btn" aria-label="How to play">i</button>
+</header>
+
+<div id="modal-overlay">
+  <div id="modal">
+    <button id="modal-close" aria-label="Close">&#x2715;</button>
+    <h2>How it works</h2>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div id="creator">
+  <p>Create a custom phrase for someone to guess</p>
+  <input id="phrase-input" type="text" placeholder="Type your phrase…" autocomplete="off" spellcheck="false" maxlength="40">
+  <input id="hint-input"   type="text" placeholder="Optional hint for the player…" autocomplete="off" maxlength="120">
+  <button class="btn-primary" id="generate-btn">Generate Link</button>
+  <div id="link-box">
+    <label>Share this link:</label>
+    <div id="link-display"></div>
+    <button id="copy-btn">Copy Link</button>
+  </div>
+</div>
+
+<div id="game">
+  <div id="hint-display">Hint: <span id="hint-text"></span></div>
+  <div id="grid"></div>
+  <div id="win-msg"></div>
+  <div id="keyboard"></div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
