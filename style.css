@@ -26,10 +26,20 @@ header h1 {
   text-transform: uppercase;
   line-height: 1.1;
 }
-.tld {
-  font-size: 0.75em;
-  vertical-align: baseline;
-  opacity: 0.5;
+.logo-icon {
+  display: block;
+  width: 61px;
+  height: 61px;
+}
+.logo-link {
+  color: inherit;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.logo-link:hover .logo-icon,
+.logo-link:focus-visible .logo-icon {
+  opacity: 0.85;
 }
 .subtitle {
   font-size: 0.7rem;
