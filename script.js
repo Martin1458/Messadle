@@ -137,7 +137,8 @@ function startGame(phrase, hint) {
     wordRanges[wordIndex] = { start, end: slotCursor - 1 };
   });
 
-  const avail = Math.min(window.innerWidth - 24, 520);
+  const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+  const avail = Math.min(window.innerWidth - 24, viewportHeight - 260, 520);
   const spaceW = spaceCount * (12 + 5);
   const tileGaps = (slots.length - 1) * 5;
   const tileSize = Math.max(22, Math.min(60, Math.floor((avail - spaceW - tileGaps) / letterCount)));
