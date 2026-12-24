@@ -1,5 +1,8 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* Disable double-tap zoom so fast typing on the keyboard does not zoom (pinch zoom still works) */
+* { touch-action: manipulation; }
+
 body {
   background: #121213;
   color: #fff;
